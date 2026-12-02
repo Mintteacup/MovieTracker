@@ -26,17 +26,7 @@ class App(customtkinter.CTk):
         self.entry.grid(row=0, column=0, padx=20, pady=(20, 10), sticky="ew")
         self.entry.bind("<Return>", self.submit_movie)
         
-
-        # Style for the date box and its arrow
-        style = ttk.Style(self)
-        style.theme_use("clam")
-        style.configure(
-            "my.DateEntry",
-            fieldbackground="#343638",
-            background="#343638",
-            foreground="white",
-            arrowcolor="white",
-        )
+        self.setup_styles()
 
         # Date picker for the day the movie was watched
         self.date_entry = DateEntry(
@@ -69,6 +59,18 @@ class App(customtkinter.CTk):
             self.entry.delete(0, "end")
         else:
             self.label.configure(text="Please enter a movie name.")
+
+    def setup_styles(self):
+        # Style for the date box and its arrow
+                style = ttk.Style(self)
+                style.theme_use("clam")
+                style.configure(
+                    "my.DateEntry",
+                    fieldbackground="#343638",
+                    background="#343638",
+                    foreground="white",
+                    arrowcolor="white",
+                )
 
 create_table()
 app = App()
