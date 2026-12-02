@@ -4,8 +4,12 @@ from tkcalendar import DateEntry
 from database import save_movies, get_movies, create_table
 
 # Appearance settings
+scaling = 1.6
 customtkinter.set_appearance_mode("system")  # "light", "dark" or "system"
 customtkinter.set_default_color_theme("blue")  # "blue", "dark-blue", "green" or "gold"
+customtkinter.set_widget_scaling(scaling)
+customtkinter.set_window_scaling(scaling)
+
 
 class App(customtkinter.CTk):
     def __init__(self):
