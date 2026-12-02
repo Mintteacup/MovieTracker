@@ -1,5 +1,6 @@
 import customtkinter
 from tkcalendar import DateEntry
+from tkinter import ttk
 
 from database import save_movies, get_movies, create_table
 
@@ -24,10 +25,31 @@ class App(customtkinter.CTk):
         self.entry = customtkinter.CTkEntry(self, placeholder_text="Movie Name")
         self.entry.grid(row=0, column=0, padx=20, pady=(20, 10), sticky="ew")
         self.entry.bind("<Return>", self.submit_movie)
+        
+
+        # Style for the date box and its arrow
+        style = ttk.Style(self)
+        style.theme_use("clam")
+        style.configure(
+            "my.DateEntry",
+            fieldbackground="#343638",
+            background="#343638",
+            foreground="white",
+            arrowcolor="white",
+        )
 
         # Date picker for the day the movie was watched
-        self.date_entry = DateEntry(self, date_pattern = "dd-mm-yyyy")
-        self.date_entry.grid(row=1, column=0, padx=20, pady=10, sticky="ew")
+        self.date_entry = DateEntry(
+            self,
+            style="my.DateEntry",
+            date_pattern="dd-mm-yyyy",
+            font=("Arial", 14),
+            background="darkblue",  # pop-up calendar's top bar
+            foreground="white",     # pop-up calendar's header text
+            borderwidth=2,
+        )
+
+        self.date_entry.grid(row=1, column=0, padx=int(20 * scaling), pady=int(10 * scaling), sticky="ew")
         
         # Button that submits the movie
         self.button = customtkinter.CTkButton(self, text="Enter", command = self.submit_movie)
@@ -43,7 +65,8 @@ class App(customtkinter.CTk):
         date = self.date_entry.get_date()
         if name:
             save_movies(name, date)
-            self.label.configure(text=f"The movie name is {name}! \nWatched on {date}!")
+            self.label.configure(text=f"The movie name is {name}! \nWatched on {date.strftime('%d-%m-%Y')}!")
+            self.entry.delete(0, "end")
         else:
             self.label.configure(text="Please enter a movie name.")
 
