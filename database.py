@@ -13,7 +13,7 @@ def create_table():
             name TEXT NOT NULL,
             date_watched TEXT NOT NULL,
             is_rewatch INTEGER NOT NULL,
-            rating INTEGER
+            rating INTEGER,
             tmdb_id INTEGER
         )
     ''')
