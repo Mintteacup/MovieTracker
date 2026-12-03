@@ -11,23 +11,25 @@ def create_table():
         CREATE TABLE IF NOT EXISTS movies (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
-            date_watched TEXT NOT NULL
+            date_watched TEXT NOT NULL,
+            is_rewatch INTEGER NOT NULL,
+            rating INTEGER
         )
     ''')
 
     conn.commit()
     conn.close()
 
-def save_movies(name, date):
+def save_movies(name, date, is_rewatch, rating=None):
 
     conn = sqlite3.connect('movies.db')
     cursor = conn.cursor()
 
     # Insert the movie into the table
     cursor.execute('''
-        INSERT INTO movies (name, date_watched)
-        VALUES (?, ?)
-    ''', (name, date.isoformat()))
+        INSERT INTO movies (name, date_watched, is_rewatch, rating)
+        VALUES (?, ?, ?, ?)
+    ''', (name, date.isoformat(), is_rewatch, rating))
 
     # Commit the changes and close the connection
     conn.commit()
@@ -45,3 +47,5 @@ def get_movies():
     conn.close()
 
     return movies
+
+print(get_movies())
