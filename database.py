@@ -14,6 +14,7 @@ def create_table():
             date_watched TEXT NOT NULL,
             is_rewatch INTEGER NOT NULL,
             rating INTEGER
+            tmdb_id INTEGER
         )
     ''')
 
@@ -47,5 +48,3 @@ def get_movies():
     conn.close()
 
     return movies
-
-print(get_movies())
